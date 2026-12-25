@@ -1,0 +1,175 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Same fonts as before, served from this site instead of Google Fonts. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./assets/jetbrains-mono-ascii.woff2') format('woff2'); /* basic letters and digits only */
+  unicode-range: U+0020-007E;
+}
+
+@layer base {
+  html {
+    position: relative;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    position: relative;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32M0 0v32' fill='none' stroke='%23e2e8f0' stroke-width='0.8' stroke-dasharray='2,2'/%3E%3Ccircle cx='0' cy='0' r='1.4' fill='%2394a3b8'/%3E%3C/svg%3E");
+    color: #0f172a;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 9999px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.025em;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+    background: linear-gradient(135deg, #0d9488, #6366f1);
+    box-shadow: 0 4px 24px rgba(13,148,136,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(13,148,136,0.45);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #0d9488 0%, #2563eb 52%, #4f46e5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-mark {
+    background: linear-gradient(
+      180deg,
+      transparent 60%,
+      rgba(37, 99, 235, 0.22) 60%,
+      rgba(59, 130, 246, 0.30) 94%,
+      transparent 94%
+    );
+    padding: 0 4px;
+    border-radius: 3px;
+    color: #1d4ed8;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .card-glass {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+}
+
+/* Floating animation for hero visual */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(1deg); }
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes marqueeScrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-ticker {
+  animation: marqueeScrollRight 25s linear infinite;
+}
+
+/* Testimonials: endless row behind the cards (three identical sets, moved by one) */
+@keyframes railScroll {
+  to { transform: translateX(-33.3333%); }
+}
+.animate-rail {
+  animation: railScroll 32s linear infinite;
+}
+/* ...and a lift that travels from card to card */
+@keyframes cardWave {
+  0%, 16%, 100% { transform: translateY(0); }
+  7% { transform: translateY(-6%); }
+}
+.animate-card-wave {
+  animation: cardWave 7.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rail,
+  .animate-card-wave,
+  .animate-ticker,
+  .animate-breathe {
+    animation: none !important;
+  }
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.03); }
+}
+.animate-breathe {
+  animation: breathe 2.5s ease-in-out infinite;
+}
+
+/* Entrance animations, applied with src/utils/enter.js */
+@keyframes enterFade {
+  from { opacity: 0; }
+}
+@keyframes enterMove {
+  from { opacity: 0; transform: var(--enter-from); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f8fafc; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
