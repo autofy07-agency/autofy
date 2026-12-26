@@ -9,7 +9,7 @@ export const projects = [
     description: 'Traditional silk & bridal saree e-commerce platform featuring interactive lookbooks, curated collections, and seamless online shopping.',
     metrics: 'Bridal & Silk Store',
     video: 'missamma',
-    url: 'https://missamma-saree-website.vercel.app/',
+    url: 'https://missamma-project.vercel.app/',
   },
   {
     title: 'BKP Homes — Furniture Studio',
@@ -17,7 +17,7 @@ export const projects = [
     description: 'Handcrafted sofas and chairs showcase featuring interactive anatomy breakdowns, workshop storytelling, and custom furniture catalogs.',
     metrics: 'Handcrafted Furniture',
     video: 'bkp-homes',
-    url: 'https://bkp-homes-furniture-eight.vercel.app/',
+    url: 'https://bkp-home.vercel.app/',
   },
   {
     title: 'Kirpa Properties — Dubai Real Estate',
@@ -25,7 +25,7 @@ export const projects = [
     description: 'Curated luxury waterfront and skyline property advisory platform with milestone tracking, project insights, and 3D tour experiences.',
     metrics: 'Dubai Real Estate',
     video: 'kirpa-properties',
-    url: 'https://kirpa-properties-beryl.vercel.app/',
+    url: 'https://kirpa-properties-woad.vercel.app/',
   },
   {
     title: 'Fasttracks — Car Modification Studio',
