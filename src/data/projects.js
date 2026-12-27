@@ -33,7 +33,7 @@ export const projects = [
     description: 'High-octane dark automotive studio website with scroll-driven car reveals, exploded spec views, and instant WhatsApp booking.',
     metrics: 'Automotive Studio',
     video: 'fasttracks',
-    url: 'https://fasttrack-car-website.vercel.app/',
+    url: 'https://fast-car-jade.vercel.app/',
   },
   {
     title: 'GR STYLES — Modern Streetwear',
@@ -81,7 +81,8 @@ export const projects = [
     description: 'Interactive spinning thali showcase, pre-order table builder, and authentic Andhra dining experience built for fast reservations.',
     metrics: 'Interactive Dining',
     video: 'rayudu-gari',
-    url: 'https://rayudu-gari-website.vercel.app/',
+    url: 'https://rayudu-gari-website-mu.vercel.app/',
+
   },
   {
     title: 'THE HERITAGE TABLE — Royal QR Menu',
