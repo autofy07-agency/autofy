@@ -41,7 +41,7 @@ export const projects = [
     description: 'A premium fashion e-commerce platform featuring modern Korean streetwear, category filters, and conversion-optimized product pages.',
     metrics: '+180% Sales Growth',
     video: 'gr-styles',
-    url: 'https://grrstyles-main.vercel.app/',
+    url: 'https://grstyles.vercel.app/',
   },
   {
     title: 'Explore the World — Travel Agency',
@@ -49,7 +49,7 @@ export const projects = [
     description: 'Personalized travel discovery portal built with interactive destination showcases, tailored itineraries, and smooth trip inquiries.',
     metrics: 'Travel Portal',
     video: 'travel-agency',
-    url: 'https://travel-agency-main-rouge.vercel.app/',
+    url: 'https://travel-ecru-five.vercel.app/',
   },
   {
     title: 'Velocity — Bicycle Showroom',
