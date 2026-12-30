@@ -101,6 +101,14 @@ export const projects = [
     url: 'https://www.infranextech.in/',
   },
   {
+  title: 'ESR Developers',
+  category: 'IT Infrastructure & Cloud Solutions',
+  description: 'Enterprise-grade IT infrastructure solutions delivering secure cloud environments, automated infrastructure management, scalable system architecture, server management, and reliable technology solutions for modern businesses.',
+  metrics: 'Cloud & Infrastructure',
+  video: 'service-infrastructure',
+  url: 'https://esr-developers-silk.vercel.app/',
+},
+  {
     title: 'CGS Entertainments — Talent & Events Platform',
     category: 'Websites',
     description: 'Competition and talent showcase platform spanning dance, modeling, acting, singing, and photography with live event discovery.',
@@ -121,6 +129,7 @@ export const projects = [
     metrics: 'Turnkey Interiors',
     video: 'venus-projects',
   },
+  
 ]
 
 // Home page carousel
