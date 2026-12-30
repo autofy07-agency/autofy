@@ -10,9 +10,19 @@ const prerenderedPreviewPlugin = () => ({
   configurePreviewServer(server) {
     const dist = path.resolve(server.config.root, server.config.build.outDir)
     server.middlewares.use((req, res, next) => {
-      const url = decodeURIComponent((req.url || '/').split('?')[0])
+      let url
+      try {
+        url = decodeURIComponent((req.url || '/').split('?')[0])
+      } catch {
+        res.statusCode = 400
+        return res.end('Bad Request')
+      }
       if (url === '/' || path.extname(url)) return next()
-      const page = path.join(dist, url, 'index.html')
+      const page = path.resolve(dist, `.${url}`, 'index.html')
+      if (!page.startsWith(dist + path.sep)) {
+        res.statusCode = 403
+        return res.end('Forbidden')
+      }
       if (fs.existsSync(page)) {
         req.url = `${url.replace(/\/$/, '')}/index.html`
         return next()
@@ -38,7 +48,7 @@ export default defineConfig(({ isSsrBuild }) => ({
           output: {
             // Libraries change rarely: keep them in their own long-cached files.
             manualChunks(id) {
-              if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|@remix-run\/router)\//.test(id)) return 'react'
+              if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom)\//.test(id)) return 'react'
               if (/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return 'motion'
               // Small pieces used by several pages: one file instead of twenty.
               if (/node_modules\/lucide-react\/|src\/components\/(LazyVideo|PageTransition)|src\/utils\/(enter|reveal)/.test(id)) return 'shared'

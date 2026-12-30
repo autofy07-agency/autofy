@@ -1,6 +1,6 @@
 import React from 'react'
 import { renderToString } from 'react-dom/server'
-import { StaticRouter } from 'react-router-dom/server'
+import { StaticRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { preloadAllPages } from './routes.jsx'
 
@@ -10,7 +10,7 @@ export async function render(url) {
   await preloadAllPages()
   return renderToString(
     <React.StrictMode>
-      <StaticRouter location={url} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <StaticRouter location={url}>
         <App />
       </StaticRouter>
     </React.StrictMode>

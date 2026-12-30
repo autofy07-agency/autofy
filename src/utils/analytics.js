@@ -25,7 +25,7 @@ export function initAnalytics() {
   initialised = true
   const s = document.createElement('script')
   s.async = true
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`
   document.head.appendChild(s)
   window.dataLayer = window.dataLayer || []
   window.gtag = function gtag() {
